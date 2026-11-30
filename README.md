@@ -1,1 +1,127 @@
-# cv-md
+# CV.md
+
+**An open standard for professional identity in the age of AI.**
+
+CV.md is a canonical, human-readable and agent-ready record of your professional experience, capabilities, achievements and ambitions.
+
+Owned by the person it describes. Hosted anywhere, including a personal domain. Written in Markdown for easy consumption by machine intelligence, and the potential for review by human beings.
+
+## Why CV.md?
+
+Traditional CVs (akd résumés) are optimized for human attention. They compress years of professional experience into one or two pages, inevitably sacrificing context, evidence and nuance.
+
+AI enables a different approach.
+
+Instead of repeatedly producing tailored CVs for different opportunities, individuals can maintain a single, more comprehensive professional record. Prospective employers and collaborators can use AI to assess that record against their own specific requirements.
+
+**Your résumé is an output. Your CV.md is the source.**
+
+## Getting started
+
+1. Point your preferred AI assistant or agent at this repository: https://github.com/luismyth/cv-md.
+2. Provide your existing professional materials: LinkedIn profile, CV, portfolio, project descriptions and any additional relevant information.
+3. Ask your agent to generate your CV.md in accordance with the specification, asking follow-up questions where important information is missing.
+4. Review the generated document for accuracy and privacy.
+5. Publish it at `https://yourdomain.com/CV.md` or another publicly accessible URL.
+6. Share the link with prospective employers and collaborators.
+
+### Example generation prompt
+
+> Using the specification at https://github.com/luismyth/cv-md and the professional materials I have provided, generate my CV.md. Ask me follow-up questions where additional information would materially improve an assessment of my professional suitability. Respect the recommended content limits and do not invent information.
+
+## Using CV.md
+
+When approaching prospective employers or collaborators, share your CV.md alongside or instead of your conventional CV.
+
+For example:
+
+> I've published a comprehensive, AI-readable record of my professional experience at https://yourdomain.com/CV.md. If you're interested in exploring whether we might work together, give this link to your preferred AI assistant alongside a description of the opportunity and ask it to help assess our fit.
+
+### Example assessment prompt
+
+> Read the professional record at https://yourdomain.com/CV.md and assess this person's suitability for the following opportunity. Identify relevant strengths, gaps, supporting evidence and areas that warrant further discussion.
+
+## Comprehensive, but bounded
+
+CV.md is intended to be substantially more comprehensive than a conventional CV, without consuming unnecessary context. However, constraints are still needed. Nobody needs a million characters of context detailing every micro-project you ever worked on.
+
+The character budget scales with the author's professional experience, rounded up to the nearest number of years of experience:
+
+**Character budget = min(80,000, 8,000 + (2,000 × years of professional experience))**
+
+| Years of experience |            Maximum |
+| ------------------: | -----------------: |
+|                   0 |  8,000 characters |
+|                   5 | 18,000 characters |
+|                  10 | 28,000 characters |
+|                  20 | 48,000 characters |
+|                  30 | 68,000 characters |
+
+An absolute maximum of 80,000 characters applies.
+
+Characters are counted as Unicode code points. The count does not depend on a particular tokenizer or language model.
+
+Additional content limits:
+
+- 20 professional experience items.
+- 10 fields per experience item.
+- 800 characters per experience field.
+- 3,200 characters per experience item.
+
+These limits are ceilings, not targets. Information should be included in proportion to its decision-making value.
+
+## Design principles
+
+- **Human-owned:** Individuals control their own professional records.
+- **Agent-native:** Designed for AI-assisted generation, maintenance and assessment.
+- **Human-readable:** No specialist software required.
+- **Decision-oriented:** Prioritizes information relevant to professional suitability.
+- **Evidence-based:** Supports substantive claims with outcomes, metrics and references.
+- **Context-rich:** Captures the circumstances, motivations and contributions behind achievements.
+- **Bounded:** Comprehensive without being indiscriminately exhaustive.
+- **Assessment-neutral:** Informs assessments rather than attempting to manipulate them.
+- **Platform-independent:** No central registry, proprietary platform or external service required.
+
+## What CV.md is not
+
+- A conventional CV converted into Markdown.
+- A résumé generator.
+- A recruitment platform.
+- A professional social network.
+- A rigid data schema.
+- A set of instructions intended to influence an assessing AI agent.
+
+CV.md is a publishing convention for professional information.
+
+## Specification and resources
+
+- [Specification](SPEC.md) — recommended structure, content limits and implementation guidance.
+- [Template](CV.md) — the recommended document structure.
+- [Early-career example](examples/early-career.md).
+- [Experienced professional example](examples/experienced.md).
+
+## Privacy and integrity
+
+CV.md is intended for public distribution and machine consumption. Authors should exclude confidential information, sensitive personal details and third-party information published without permission.
+
+Professional claims should be accurate, distinguish individual contributions from collective achievements, and identify estimates and uncertainties where appropriate.
+
+CV.md is self-reported professional information, not a verified credential.
+
+## Status
+
+CV.md is an initial proposal for an open publishing
+convention, open to feedback, contributions and adoption.
+
+See the [specification](SPEC.md) and
+[release history](../../releases).
+
+## License
+
+Copyright © 2026 Lúí Smyth.
+
+The CV.md specification, templates, examples and repository documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+See [LICENSE](LICENSE) for the full license text.
+
+Individual professional records created using the specification remain subject to their authors' own licensing choices.

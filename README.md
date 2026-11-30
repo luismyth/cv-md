@@ -18,7 +18,7 @@ Instead of repeatedly producing tailored CVs for different opportunities, indivi
 
 ## Getting started
 
-1. Point your preferred AI assistant or agent at the specification for this version: https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md.
+1. Point your preferred AI assistant or agent at the latest specification: https://raw.githubusercontent.com/luismyth/cv-md/main/SPEC.md. The document it generates must declare the version tag that specification identifies, not this address.
 2. Provide your existing professional materials: LinkedIn profile, CV, portfolio, project descriptions and any additional relevant information.
 3. Ask your agent to generate your CV.md in accordance with the specification, asking follow-up questions where important information is missing.
 4. Review the generated document for accuracy and privacy.
@@ -27,7 +27,7 @@ Instead of repeatedly producing tailored CVs for different opportunities, indivi
 
 ### Example generation prompt
 
-> Using the specification at https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md and the professional materials I have provided, generate my CV.md. Ask me follow-up questions where additional information would materially improve an assessment of my professional suitability. Stay within the character budget and the other limits defined by that specification. Do not invent information.
+> Using the latest specification at https://raw.githubusercontent.com/luismyth/cv-md/main/SPEC.md and the professional materials I have provided, generate my CV.md. Declare the version tag that specification identifies. Ask me follow-up questions where additional information would materially improve an assessment of my professional suitability. Stay within the character budget and the other limits defined by that specification. Do not invent information.
 
 ## Using CV.md
 
@@ -112,7 +112,7 @@ CV.md is self-reported professional information, not a verified credential.
 
 ## Status
 
-CV.md 0.1.1 is an initial proposal for an open publishing convention, open to feedback, contributions and adoption.
+CV.md 0.1.2 is an initial proposal for an open publishing convention, open to feedback, contributions and adoption.
 
 See the [specification](SPEC.md), the [FAQ](FAQ.md), and the [release history](https://github.com/luismyth/cv-md/releases).
 

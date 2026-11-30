@@ -1,9 +1,17 @@
 # CV.md Specification
 
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Status:** Initial proposal  
 **Date:** 2026-11-30  
 **Repository:** https://github.com/luismyth/cv-md
+
+This file is the CV.md specification at version 0.1.2. The copy published at this version's tag does not change.
+
+When reworking a CV.md document, use the latest specification rather than the version named in the document you are revising. The latest specification is at:
+
+https://raw.githubusercontent.com/luismyth/cv-md/main/SPEC.md
+
+That address follows the default branch and changes when a new version is published. The conformance declaration of the revised document must name the version tag it conforms to, not this address.
 
 ## 1. Purpose
 
@@ -98,7 +106,7 @@ Product and Technology Leader
 **Location:** Dublin, Ireland
 **Last updated:** 2026-11-30
 **Website:** https://example.com
-**Specification:** [CV.md v0.1.1](https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md)
+**Specification:** [CV.md v0.1.2](https://github.com/luismyth/cv-md/blob/v0.1.2/SPEC.md)
 ```
 
 Additional metadata MAY include professional contact details, relevant profile links and the document's canonical URL.
@@ -446,7 +454,7 @@ The professional summary count is the character length of that section's body. T
 Every CV.md document MUST end with a machine-readable conformance declaration in the following format:
 
 ```markdown
-<!-- cv-md: version=0.1.1; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=24500; unit=chars -->
+<!-- cv-md: version=0.1.2; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.2/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=24500; unit=chars -->
 ```
 
 The declaration contains the following fields:
@@ -638,25 +646,29 @@ The canonical machine-readable URL is the raw Markdown specification at that tag
 https://raw.githubusercontent.com/luismyth/cv-md/vX.Y.Z/SPEC.md
 ```
 
-For CV.md v0.1.1:
+For CV.md v0.1.2:
 
 ```text
-https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md
+https://raw.githubusercontent.com/luismyth/cv-md/v0.1.2/SPEC.md
 ```
 
 Human-facing links MAY use the corresponding rendered view:
 
 ```text
-https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md
+https://github.com/luismyth/cv-md/blob/v0.1.2/SPEC.md
 ```
 
 The `spec` field in the character budget declaration MUST identify that git tag. The raw Markdown URL is the preferred form.
+
+When reworking an existing CV.md, follow the latest specification rather than the version the document currently declares:
+
+https://raw.githubusercontent.com/luismyth/cv-md/main/SPEC.md
 
 Existing documents do not automatically become non-conforming when a new specification version is published.
 
 ## 14. Conformance
 
-A document conforms to CV.md v0.1.1 if it satisfies all MUST requirements defined in this specification.
+A document conforms to CV.md v0.1.2 if it satisfies all MUST requirements defined in this specification.
 
 Conformance does not require:
 

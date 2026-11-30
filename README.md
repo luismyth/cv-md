@@ -43,28 +43,30 @@ For example:
 
 ## Comprehensive, but bounded
 
-CV.md is intended to be substantially more comprehensive than a conventional CV, without consuming unnecessary context. However, constraints are still needed. Nobody needs 1M tokens of context detailing every micro-project you ever worked on.
+CV.md is intended to be substantially more comprehensive than a conventional CV, without consuming unnecessary context. However, constraints are still needed. Nobody needs a million characters of context detailing every micro-project you ever worked on.
 
-The token budget scales with the author's professional experience, rounded up to the nearest number of years of experience:
+The character budget scales with the author's professional experience, rounded up to the nearest number of years of experience:
 
-**Token budget = min(20,000, 2,000 + (500 × years of professional experience))**
+**Character budget = min(80,000, 8,000 + (2,000 × years of professional experience))**
 
-| Years of experience |       Maximum |
-| ------------------: | ------------: |
-|                   0 |  2,000 tokens |
-|                   5 |  4,500 tokens |
-|                  10 |  7,000 tokens |
-|                  20 | 12,000 tokens |
-|                  30 | 17,000 tokens |
+| Years of experience |            Maximum |
+| ------------------: | -----------------: |
+|                   0 |  8,000 characters |
+|                   5 | 18,000 characters |
+|                  10 | 28,000 characters |
+|                  20 | 48,000 characters |
+|                  30 | 68,000 characters |
 
-An absolute maximum of 20,000 tokens applies.
+An absolute maximum of 80,000 characters applies.
+
+Characters are counted as Unicode code points. The count does not depend on a particular tokenizer or language model.
 
 Additional content limits:
 
 - 20 professional experience items.
 - 10 fields per experience item.
-- 200 tokens per experience field.
-- 800 tokens per experience item.
+- 800 characters per experience field.
+- 3,200 characters per experience item.
 
 These limits are ceilings, not targets. Information should be included in proportion to its decision-making value.
 

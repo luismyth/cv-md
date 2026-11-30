@@ -145,4 +145,4 @@
 - **[Reference name]:** [URL and brief explanation of relevance]
 - **[Reference name]:** [URL and brief explanation of relevance]
 
-<!-- cv-md: version=0.1.0; start=YYYY-MM-DD; asof=YYYY-MM-DD; budget=TBD; used=TBD; tokenizer=o200k_base -->
+<!-- cv-md: version=0.1.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md; start=YYYY-MM-DD; asof=YYYY-MM-DD; budget=TBD; used=TBD; unit=chars -->

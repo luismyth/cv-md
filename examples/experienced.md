@@ -80,7 +80,6 @@ Not actively seeking to establish another dental practice.
 - Introduced digital radiography, intraoral scanning and digital treatment planning.
 - Established referral relationships with specialist practitioners.
 - Oversaw financial planning, supplier relationships and operational performance.
-- Developed a structured approach to patient complaints, adverse events and clinical learning.
 
 **Outcomes:**
 
@@ -100,8 +99,6 @@ Commercial and operational outcomes reflect collective contributions from the pr
 An initial expansion plan underestimated the difficulty of recruiting experienced dental nurses. Subsequent investment decisions incorporated workforce availability rather than relying solely on patient demand projections.
 
 An early patient reminder initiative generated complaints because of excessive messaging. The approach was revised following patient feedback.
-
-These experiences reinforced the importance of operational capacity, staff engagement and patient consent when implementing organizational changes.
 
 **Evidence:** Practice accounts, anonymized operational reports, clinical audit records and inspection documentation would ordinarily support these claims. No real documentation is associated with this fictional example.
 
@@ -545,4 +542,4 @@ Patient records and other confidential clinical information would not be appropr
 
 This is a fictional example created to illustrate the CV.md specification. Names, organizations, qualifications, professional experiences, financial figures and clinical outcomes are illustrative and do not represent verified claims about a real person.
 
-<!-- cv-md: version=0.1.0; start=2003-09-01; asof=2026-11-30; budget=14000; used=TBD; tokenizer=o200k_base -->
+<!-- cv-md: version=0.1.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=31003; unit=chars -->

@@ -49,7 +49,7 @@ A CV.md document MUST:
 - Identify the subject of the professional record.
 - Include a last-updated date.
 - Include a reference to the specification version.
-- Include a valid token budget declaration as its final line.
+- Include a valid character budget declaration as its final line.
 - Remain within the applicable content limits.
 
 Documents SHOULD:
@@ -127,7 +127,7 @@ The summary SHOULD establish:
 
 The summary should be substantive rather than promotional.
 
-**Recommended maximum:** 300 tokens.
+**Recommended maximum:** 1,200 characters.
 
 ### 6.2 Professional Intent
 
@@ -207,8 +207,8 @@ Authors SHOULD:
 
 - Maximum experience items: 20.
 - Maximum fields per experience item: 10.
-- Maximum tokens per field: 200.
-- Maximum tokens per experience item: 800.
+- Maximum characters per field: 800.
+- Maximum characters per experience item: 3,200.
 
 The title and all associated content of an experience item count toward its item limit.
 
@@ -229,7 +229,7 @@ Projects MAY be included regardless of commercial success.
 
 Information should not be duplicated across Professional Experience and Independent Projects.
 
-**Recommended maximum:** 400 tokens per project.
+**Recommended maximum:** 1,600 characters per project.
 
 ### 6.6 Capabilities
 
@@ -338,7 +338,7 @@ Evidence MAY also be linked directly from the relevant experience, project or ca
 
 Essential professional information SHOULD appear within the document itself. External references should provide supplementary context or verification rather than being necessary to understand the record.
 
-## 7. Content limits and token budget
+## 7. Content limits and character budget
 
 ### 7.1 Rationale
 
@@ -348,37 +348,39 @@ A professional record should contain enough information to support substantive a
 
 The permitted document length increases with career duration, reflecting the accumulation of professional experiences, contributions and evidence.
 
+Character counts are used so that measurement does not depend on a particular tokenizer, language model or provider.
+
 ### 7.2 Budget formula
 
-The maximum permitted token count is calculated as follows:
+The maximum permitted character count is calculated as follows:
 
 ```text
-budget = min(20000, 2000 + 500 × years)
+budget = min(80000, 8000 + 2000 × years)
 ```
 
 Where `years` is the elapsed duration of the subject's professional career, rounded up to the next whole year.
 
-|      Years | Maximum tokens |
-| ---------: | -------------: |
-|          0 |          2,000 |
-|          1 |          2,500 |
-|          5 |          4,500 |
-|         10 |          7,000 |
-|         15 |          9,500 |
-|         20 |         12,000 |
-|         25 |         14,500 |
-|         30 |         17,000 |
-|         35 |         19,500 |
-| 36 or more |         20,000 |
+|      Years | Maximum characters |
+| ---------: | -----------------: |
+|          0 |              8,000 |
+|          1 |             10,000 |
+|          5 |             18,000 |
+|         10 |             28,000 |
+|         15 |             38,000 |
+|         20 |             48,000 |
+|         25 |             58,000 |
+|         30 |             68,000 |
+|         35 |             78,000 |
+| 36 or more |             80,000 |
 
-The absolute maximum is 20,000 tokens.
+The absolute maximum is 80,000 characters.
 
 ### 7.3 Career duration
 
 Career duration is calculated from two dates:
 
 - `start`: The date on which the subject began substantive professional activity.
-- `asof`: The date on which the token budget is calculated.
+- `asof`: The date on which the character budget is calculated.
 
 Substantive professional activity MAY include employment, entrepreneurship, consulting, independent research and comparable professional work.
 
@@ -395,117 +397,93 @@ For example:
 
 Career duration is elapsed time, not cumulative time in employment.
 
-Career breaks, parental leave, unemployment and periods of study following the commencement of a professional career do not reduce the token allowance.
+Career breaks, parental leave, unemployment and periods of study following the commencement of a professional career do not reduce the character allowance.
 
-Concurrent professional engagements do not increase the token allowance.
+Concurrent professional engagements do not increase the character allowance.
 
 The `start` date MUST NOT be later than the `asof` date. The `asof` date MUST NOT be in the future relative to the date of calculation.
 
-Where the exact career start date is unknown, a reasonable estimate MAY be used. Authors SHOULD use the earliest defensible date rather than an arbitrary date selected to increase the token budget.
+Where the exact career start date is unknown, a reasonable estimate MAY be used. Authors SHOULD use the earliest defensible date rather than an arbitrary date selected to increase the character budget.
 
 ### 7.4 Additional content limits
 
 The following limits apply independently of the total document budget.
 
-| Element                        | Limit | Requirement |
-| ------------------------------ | ----: | ----------- |
-| Professional experience items  |    20 | MUST        |
-| Fields per experience item     |    10 | MUST        |
-| Tokens per experience field    |   200 | MUST        |
-| Tokens per experience item     |   800 | MUST        |
-| Tokens per independent project |   400 | SHOULD      |
-| Professional summary tokens    |   300 | SHOULD      |
+| Element                            | Limit | Requirement |
+| ---------------------------------- | ----: | ----------- |
+| Professional experience items      |    20 | MUST        |
+| Fields per experience item         |    10 | MUST        |
+| Characters per experience field    |   800 | MUST        |
+| Characters per experience item     |  3200 | MUST        |
+| Characters per independent project |  1600 | SHOULD      |
+| Professional summary characters    |  1200 | SHOULD      |
 
 The whole-document budget takes precedence over individual section and item allowances.
 
-Limits are ceilings, not targets. Authors should not expand content simply because additional tokens are available.
+Limits are ceilings, not targets. Authors should not expand content simply because additional characters are available.
 
 Supplementary information MAY be published separately and referenced through links.
 
-### 7.5 Reference tokenizer
+### 7.5 Character budget declaration
 
-For CV.md v0.1.0, token counts MUST be calculated using the `o200k_base` tokenizer.
-
-This tokenizer serves as a standardized unit of measurement. It does not imply a requirement to use any particular language model, AI provider or commercial service.
-
-The tokenizer is available through the open-source `tiktoken` library:
-
-https://github.com/openai/tiktoken
-
-Token counts MUST be calculated programmatically rather than estimated by a language model.
-
-The entire Markdown source MUST be included in the token count, including:
-
-- Headings.
-- Metadata.
-- Markdown formatting.
-- Whitespace.
-- Links and URLs.
-- Code blocks.
-- Comments.
-
-The only exclusion is the final token budget declaration and its preceding line break.
-
-For consistent measurement, CRLF and CR line endings MUST be normalized to LF before tokenization. A UTF-8 byte order mark, if present, MUST be removed.
-
-The document MUST be tokenized as ordinary text, including any strings that resemble special tokenizer tokens.
-
-Future versions of the specification MAY adopt alternative reference tokenizers.
-
-### 7.6 Token budget declaration
-
-Every CV.md document MUST end with a machine-readable token budget declaration.
-
-The declaration MUST use the following format:
+Every CV.md document MUST end with a machine-readable conformance declaration in the following format:
 
 ```markdown
-<!-- cv-md: version=0.1.0; start=2013-09-01; asof=2026-11-30; budget=9000; used=6300; tokenizer=o200k_base -->
+<!-- cv-md: version=0.1.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=24500; unit=chars -->
 ```
 
 The declaration contains the following fields:
 
-| Field       | Definition                                                     |
-| ----------- | -------------------------------------------------------------- |
-| `version`   | Version of the CV.md specification.                            |
-| `start`     | Start date of the subject's professional career.               |
-| `asof`      | Date on which the token budget was calculated.                 |
-| `budget`    | Maximum permitted token count.                                 |
-| `used`      | Actual token count of the document, excluding the declaration. |
-| `tokenizer` | Reference tokenizer used to measure the document.              |
+| Field     | Definition                                                                    |
+| --------- | ----------------------------------------------------------------------------- |
+| `version` | Version of the CV.md specification.                                           |
+| `spec`    | URL of the version-specific specification, preferably in raw Markdown format. |
+| `start`   | Start date of the subject's professional career.                              |
+| `asof`    | Date on which the character budget was calculated.                            |
+| `budget`  | Maximum permitted character count.                                            |
+| `used`    | Actual measured character count, excluding the declaration.                   |
+| `unit`    | Unit of measurement, specified as `chars`.                                    |
 
-Dates MUST use ISO 8601 `YYYY-MM-DD` format.
+The declaration MUST:
 
-The values of `budget` and `used` MUST be non-negative integers without thousands separators.
+- Appear on the final line of the document.
+- Be enclosed in an HTML comment.
+- Include all fields in the specified order, using the specified names.
+- Reference the specification version to which the document conforms.
+- Use ISO 8601 `YYYY-MM-DD` date formatting.
+- Express `budget` and `used` as non-negative integers without thousands separators.
+- Declare a `used` value no greater than `budget`.
+- Be recalculated whenever the document is modified.
 
-Fields MUST appear in the specified order and use the specified names.
+The specification URL MUST reference a version-specific release rather than a mutable development branch. A direct URL to the raw Markdown specification is preferred to facilitate machine consumption.
 
-The declaration:
+The declaration, its preceding line break and any single trailing line break are excluded from the character count.
 
-- MUST appear on the final line of the document.
-- MUST be enclosed in an HTML comment.
-- MUST be excluded from the document's token count, together with its preceding line break.
-- MUST be recalculated whenever the document is modified.
-- MUST NOT declare a `used` value greater than `budget`.
-- MUST identify the reference tokenizer required by the specification version.
+### 7.6 Character measurement
 
-A single trailing line break following the declaration is permitted and excluded from measurement.
+Characters MUST be counted as Unicode code points, including whitespace, Markdown formatting, metadata, URLs and comments.
 
-The declaration is self-reported and does not constitute independent certification.
+Before measurement:
+
+- CRLF and CR line endings MUST be normalized to LF.
+- A UTF-8 byte order mark, if present, MUST be removed.
+- The final conformance declaration, its preceding line break and any single trailing line break following it MUST be excluded.
+
+Character counts MUST be calculated programmatically rather than estimated by a language model.
 
 ### 7.7 Validation
 
-Token budget conformance can be independently checked by:
+A consuming agent or validation tool can check character budget conformance by:
 
-1. Extracting the declaration from the final line.
-2. Verifying the specification version and reference tokenizer.
-3. Calculating career duration from the declared dates.
-4. Recalculating the permitted token budget.
-5. Removing the declaration and its preceding line break.
-6. Tokenizing the remaining Markdown source.
-7. Comparing the calculated values with the declared values.
-8. Confirming that the measured token count does not exceed the permitted budget.
+1. Extracting the conformance declaration from the final line.
+2. Retrieving the referenced specification and confirming its version.
+3. Recalculating the permitted character budget from the declared dates.
+4. Measuring the document's character count according to the measurement rules.
+5. Confirming that the calculated budget matches `budget`.
+6. Confirming that the measured character count matches `used`.
+7. Confirming that `used` does not exceed `budget`.
 
-Validation of the token budget does not verify the truthfulness of professional claims or career dates.
+The declaration is self-reported and does not constitute independent certification, verification of professional claims or proof of document integrity.
 
 ## 8. Information prioritization
 
@@ -567,14 +545,14 @@ Agents generating a professional record SHOULD:
 4. Ask follow-up questions where additional information would improve professional assessment.
 5. Organize information according to its decision-making value.
 6. Remove duplication and unsupported claims.
-7. Calculate the applicable token budget.
+7. Calculate the applicable character budget.
 8. Generate a conforming Markdown document.
-9. Calculate and append the token budget declaration.
+9. Calculate and append the character budget declaration.
 10. Present the document to the subject for review.
 
 Generating agents MUST NOT invent missing professional information.
 
-Where a generating agent cannot programmatically calculate the token count, it MUST NOT present an estimated token count as a measured value. The resulting document should be treated as a draft pending token validation.
+Where a generating agent cannot programmatically calculate the character count, it MUST NOT present an estimated character count as a measured value. The resulting document should be treated as a draft pending character validation.
 
 AI-assisted authorship does not transfer responsibility for the accuracy of the professional record away from its subject.
 
@@ -631,7 +609,27 @@ Specification versions follow semantic versioning:
 - **Minor:** Backward-compatible additions or substantive enhancements.
 - **Patch:** Corrections and clarifications that do not change conformance requirements.
 
-Version references SHOULD link to an immutable release or version-specific copy of the specification.
+Each published version MUST be identified by a git tag named `vX.Y.Z`, matching that semantic version. The tag names a specific commit. Documents MUST reference the tag, not a mutable branch such as `main` or `master`.
+
+The canonical machine-readable URL is the raw Markdown specification at that tag:
+
+```text
+https://raw.githubusercontent.com/luismyth/cv-md/vX.Y.Z/SPEC.md
+```
+
+For CV.md v0.1.0:
+
+```text
+https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md
+```
+
+Human-facing links MAY use the corresponding rendered view:
+
+```text
+https://github.com/luismyth/cv-md/blob/v0.1.0/SPEC.md
+```
+
+The `spec` field in the character budget declaration MUST identify that git tag. The raw Markdown URL is the preferred form.
 
 Existing documents do not automatically become non-conforming when a new specification version is published.
 

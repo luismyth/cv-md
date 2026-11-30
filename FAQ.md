@@ -40,17 +40,19 @@ Provide an AI assistant with your existing professional materials and the CV.md 
 
 You remain responsible for reviewing its accuracy.
 
-## Why does the document have a token budget?
+## Why does the document have a character budget?
 
 Although language models can process large amounts of information, context is not free. Excessive detail introduces noise, increases processing costs and may reduce the quality of an assessment.
 
-The token budget encourages authors to prioritise information according to its professional relevance.
+The character budget encourages authors to prioritise information according to its professional relevance.
 
-## Why does the token budget increase with professional experience?
+Characters are counted directly, so the limit does not depend on a particular tokenizer or language model.
+
+## Why does the character budget increase with professional experience?
 
 Longer careers generally produce more relevant professional information.
 
-The formula of 2,000 base tokens plus 500 tokens per year of professional experience balances this accumulation with the need for concision.
+The formula of 8,000 base characters plus 2,000 characters per year of professional experience balances this accumulation with the need for concision.
 
 The formula is an editorial guideline, not a technical limitation.
 
@@ -60,7 +62,7 @@ Employment, entrepreneurship, independent consulting, substantive research, prof
 
 Concurrent engagements should not be counted as additional years.
 
-## What if my professional history exceeds the token budget?
+## What if my professional history exceeds the character budget?
 
 Prioritise the information most likely to inform professional assessments.
 

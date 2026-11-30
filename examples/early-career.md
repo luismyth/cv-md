@@ -214,4 +214,4 @@ Independent projects are used primarily as a means of learning unfamiliar techno
 
 This is a fictional example created to illustrate the CV.md specification. Names, organizations, projects, professional experiences and outcomes are illustrative and do not represent verified claims about a real person.
 
-<!-- cv-md: version=0.1.0; start=2024-09-01; asof=2026-11-30; budget=3500; used=TBD; tokenizer=o200k_base -->
+<!-- cv-md: version=0.1.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md; start=2024-09-01; asof=2026-11-30; budget=14000; used=11938; unit=chars -->

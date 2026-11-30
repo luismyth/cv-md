@@ -8,7 +8,7 @@ Owned by the person it describes. Hosted anywhere, including a personal domain. 
 
 ## Why CV.md?
 
-Traditional CVs (akd résumés) are optimized for human attention. They compress years of professional experience into one or two pages, inevitably sacrificing context, evidence and nuance.
+Traditional CVs (and résumés) are optimized for human attention. They compress years of professional experience into one or two pages, inevitably sacrificing context, evidence and nuance.
 
 AI enables a different approach.
 
@@ -18,7 +18,7 @@ Instead of repeatedly producing tailored CVs for different opportunities, indivi
 
 ## Getting started
 
-1. Point your preferred AI assistant or agent at this repository: https://github.com/luismyth/cv-md.
+1. Point your preferred AI assistant or agent at the specification for this version: https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md.
 2. Provide your existing professional materials: LinkedIn profile, CV, portfolio, project descriptions and any additional relevant information.
 3. Ask your agent to generate your CV.md in accordance with the specification, asking follow-up questions where important information is missing.
 4. Review the generated document for accuracy and privacy.
@@ -27,7 +27,7 @@ Instead of repeatedly producing tailored CVs for different opportunities, indivi
 
 ### Example generation prompt
 
-> Using the specification at https://github.com/luismyth/cv-md and the professional materials I have provided, generate my CV.md. Ask me follow-up questions where additional information would materially improve an assessment of my professional suitability. Respect the recommended content limits and do not invent information.
+> Using the specification at https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md and the professional materials I have provided, generate my CV.md. Ask me follow-up questions where additional information would materially improve an assessment of my professional suitability. Stay within the character budget and the other limits defined by that specification. Do not invent information.
 
 ## Using CV.md
 
@@ -45,7 +45,7 @@ For example:
 
 CV.md is intended to be substantially more comprehensive than a conventional CV, without consuming unnecessary context. However, constraints are still needed. Nobody needs a million characters of context detailing every micro-project you ever worked on.
 
-The character budget scales with the author's professional experience, rounded up to the nearest number of years of experience:
+The character budget scales with career duration. Any partial year counts as a whole year, using the rule in the specification:
 
 **Character budget = min(80,000, 8,000 + (2,000 × years of professional experience))**
 
@@ -68,7 +68,7 @@ Additional content limits:
 - 800 characters per experience field.
 - 3,200 characters per experience item.
 
-These limits are ceilings, not targets. Information should be included in proportion to its decision-making value.
+These limits apply together with the document budget. Staying under the document budget does not permit an experience item, field, or other limited element to exceed its own ceiling. The limits are ceilings, not targets. Information should be included in proportion to its decision-making value.
 
 ## Design principles
 
@@ -96,7 +96,9 @@ CV.md is a publishing convention for professional information.
 ## Specification and resources
 
 - [Specification](SPEC.md) — recommended structure, content limits and implementation guidance.
-- [Template](CV.md) — the recommended document structure.
+- [FAQ](FAQ.md).
+- [Template](CV.md) — the recommended document structure. The template is not itself a conforming record.
+- [Reference checker](scripts/check_cvmd.py) — checks the character budget and the experience limits.
 - [Early-career example](examples/early-career.md).
 - [Experienced professional example](examples/experienced.md).
 
@@ -110,11 +112,11 @@ CV.md is self-reported professional information, not a verified credential.
 
 ## Status
 
-CV.md is an initial proposal for an open publishing
-convention, open to feedback, contributions and adoption.
+CV.md 0.1.1 is an initial proposal for an open publishing convention, open to feedback, contributions and adoption.
 
-See the [specification](SPEC.md) and
-[release history](../../releases).
+See the [specification](SPEC.md), the [FAQ](FAQ.md), and the [release history](https://github.com/luismyth/cv-md/releases).
+
+To propose a change, open an issue or a pull request. A published version tag is not moved. Corrections are released as a new version.
 
 ## License
 

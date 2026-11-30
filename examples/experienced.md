@@ -1,10 +1,12 @@
 # Jane Doe
 
+> **Illustration.** This is a fictional example created to show the CV.md specification. It does not describe a real person.
+
 General Dental Practitioner | Practice Owner | Clinical Educator
 
 **Location:** Bristol, United Kingdom  
 **Last updated:** 2026-11-30  
-**Specification:** [CV.md v0.1.0](https://github.com/luismyth/cv-md/blob/v0.1.0/SPEC.md)
+**Specification:** [CV.md v0.1.1](https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md)
 
 ## Professional Summary
 
@@ -542,4 +544,4 @@ Patient records and other confidential clinical information would not be appropr
 
 This is a fictional example created to illustrate the CV.md specification. Names, organizations, qualifications, professional experiences, financial figures and clinical outcomes are illustrative and do not represent verified claims about a real person.
 
-<!-- cv-md: version=0.1.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=31003; unit=chars -->
+<!-- cv-md: version=0.1.1; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=31129; unit=chars -->

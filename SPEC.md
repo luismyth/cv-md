@@ -1,6 +1,6 @@
 # CV.md Specification
 
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Status:** Initial proposal  
 **Date:** 2026-11-30  
 **Repository:** https://github.com/luismyth/cv-md
@@ -98,7 +98,7 @@ Product and Technology Leader
 **Location:** Dublin, Ireland
 **Last updated:** 2026-11-30
 **Website:** https://example.com
-**Specification:** [CV.md v0.1.0](https://github.com/luismyth/cv-md/blob/v0.1.0/SPEC.md)
+**Specification:** [CV.md v0.1.1](https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md)
 ```
 
 Additional metadata MAY include professional contact details, relevant profile links and the document's canonical URL.
@@ -210,7 +210,7 @@ Authors SHOULD:
 - Maximum characters per field: 800.
 - Maximum characters per experience item: 3,200.
 
-The title and all associated content of an experience item count toward its item limit.
+The title and all associated content of an experience item count toward its item limit. How items and fields are delimited is defined in section 7.4.
 
 ### 6.5 Independent Projects
 
@@ -358,7 +358,7 @@ The maximum permitted character count is calculated as follows:
 budget = min(80000, 8000 + 2000 × years)
 ```
 
-Where `years` is the elapsed duration of the subject's professional career, rounded up to the next whole year.
+Where `years` is the career duration defined in section 7.3.
 
 |      Years | Maximum characters |
 | ---------: | -----------------: |
@@ -384,7 +384,13 @@ Career duration is calculated from two dates:
 
 Substantive professional activity MAY include employment, entrepreneurship, consulting, independent research and comparable professional work.
 
-The number of years is calculated by counting completed calendar years between these dates and adding one if any partial year remains.
+`years` MUST be calculated as follows:
+
+1. If `asof` is earlier than `start`, the dates are invalid.
+2. The anniversary of `start` in a year is the same month and day. When `start` is 29 February and that year is not a leap year, the anniversary is 28 February.
+3. Let `y` be the year of `asof` minus the year of `start`.
+4. Let `completed` be `y` when `asof` is on or after the anniversary in the year of `asof`. Otherwise `completed` is `y - 1`.
+5. When `asof` is exactly the anniversary of `start` plus `completed` years, `years` is `completed`. Otherwise a partial year remains and `years` is `completed + 1`.
 
 For example:
 
@@ -394,6 +400,9 @@ For example:
 | 2026-01-01 | 2026-01-02 |     1 |
 | 2021-01-01 | 2026-01-01 |     5 |
 | 2021-01-01 | 2026-01-02 |     6 |
+| 2024-02-29 | 2025-02-27 |     1 |
+| 2024-02-29 | 2025-02-28 |     1 |
+| 2024-02-29 | 2028-02-29 |     4 |
 
 Career duration is elapsed time, not cumulative time in employment.
 
@@ -401,13 +410,13 @@ Career breaks, parental leave, unemployment and periods of study following the c
 
 Concurrent professional engagements do not increase the character allowance.
 
-The `start` date MUST NOT be later than the `asof` date. The `asof` date MUST NOT be in the future relative to the date of calculation.
+The `start` date MUST NOT be later than the `asof` date. The `asof` date MUST NOT be later than the UTC calendar date on which the budget is calculated.
 
 Where the exact career start date is unknown, a reasonable estimate MAY be used. Authors SHOULD use the earliest defensible date rather than an arbitrary date selected to increase the character budget.
 
 ### 7.4 Additional content limits
 
-The following limits apply independently of the total document budget.
+The following limits apply in addition to the whole-document budget. A document MUST satisfy the document budget and every MUST limit in this table. Staying within the document budget does not permit an element to exceed its own limit, and an element limit does not permit the document to exceed its budget.
 
 | Element                            | Limit | Requirement |
 | ---------------------------------- | ----: | ----------- |
@@ -418,18 +427,26 @@ The following limits apply independently of the total document budget.
 | Characters per independent project |  1600 | SHOULD      |
 | Professional summary characters    |  1200 | SHOULD      |
 
-The whole-document budget takes precedence over individual section and item allowances.
-
 Limits are ceilings, not targets. Authors should not expand content simply because additional characters are available.
 
 Supplementary information MAY be published separately and referenced through links.
+
+These limits are measured on the same normalized document used for the whole-document count, after the conformance declaration has been excluded. The reference measurement recognizes ATX headings. Documents SHOULD use ATX headings so the limits can be checked automatically.
+
+A level-2 heading is a line that begins with `## ` and whose next character is not `#`. Its body is everything after the line break that ends the heading, up to but not including the next level-2 heading. Limits that name a section apply to the section whose heading title is exactly `Professional Summary`, `Professional Experience`, or `Independent Projects`.
+
+An experience item or independent project begins at the first character of a level-3 heading, a line that begins with `### ` and whose next character is not `#`, inside the relevant section. It includes every following character up to, but not including, the line break that immediately precedes the next level-2 or level-3 heading. If no such heading follows, the item ends at the end of the section body. The heading text counts toward the item.
+
+Inside an experience item, a field is a line whose first characters are `**`, then a label that does not contain `*`, then `:**`. The field continues through the following lines until the next field line. Blank lines that only separate one field from the next are not part of either field. The label counts toward the field. A renamed label is still a field.
+
+The professional summary count is the character length of that section's body. The same rule, applied to each level-3 heading, gives the count for an independent project.
 
 ### 7.5 Character budget declaration
 
 Every CV.md document MUST end with a machine-readable conformance declaration in the following format:
 
 ```markdown
-<!-- cv-md: version=0.1.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=24500; unit=chars -->
+<!-- cv-md: version=0.1.1; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=24500; unit=chars -->
 ```
 
 The declaration contains the following fields:
@@ -484,6 +501,8 @@ A consuming agent or validation tool can check character budget conformance by:
 7. Confirming that `used` does not exceed `budget`.
 
 The declaration is self-reported and does not constitute independent certification, verification of professional claims or proof of document integrity.
+
+A reference implementation of this check is [`scripts/check_cvmd.py`](scripts/check_cvmd.py) in the specification repository. Other implementations conform when they follow sections 7.3, 7.4 and 7.6.
 
 ## 8. Information prioritization
 
@@ -611,22 +630,24 @@ Specification versions follow semantic versioning:
 
 Each published version MUST be identified by a git tag named `vX.Y.Z`, matching that semantic version. The tag names a specific commit. Documents MUST reference the tag, not a mutable branch such as `main` or `master`.
 
+A published version tag MUST NOT be moved to another commit and MUST NOT be deleted. A correction to a published version, including a correction of this specification, requires a new version and a new tag.
+
 The canonical machine-readable URL is the raw Markdown specification at that tag:
 
 ```text
 https://raw.githubusercontent.com/luismyth/cv-md/vX.Y.Z/SPEC.md
 ```
 
-For CV.md v0.1.0:
+For CV.md v0.1.1:
 
 ```text
-https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md
+https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md
 ```
 
 Human-facing links MAY use the corresponding rendered view:
 
 ```text
-https://github.com/luismyth/cv-md/blob/v0.1.0/SPEC.md
+https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md
 ```
 
 The `spec` field in the character budget declaration MUST identify that git tag. The raw Markdown URL is the preferred form.
@@ -635,7 +656,7 @@ Existing documents do not automatically become non-conforming when a new specifi
 
 ## 14. Conformance
 
-A document conforms to CV.md v0.1.0 if it satisfies all MUST requirements defined in this specification.
+A document conforms to CV.md v0.1.1 if it satisfies all MUST requirements defined in this specification.
 
 Conformance does not require:
 

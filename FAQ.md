@@ -52,9 +52,9 @@ Characters are counted directly, so the limit does not depend on a particular to
 
 Longer careers generally produce more relevant professional information.
 
-The formula of 8,000 base characters plus 2,000 characters per year of professional experience balances this accumulation with the need for concision.
+The formula of 8,000 base characters plus 2,000 characters per year of professional experience, up to 80,000 characters, balances this accumulation with the need for concision.
 
-The formula is an editorial guideline, not a technical limitation.
+The formula is a conformance requirement. A document that exceeds its calculated budget, or an experience item or field that exceeds its own character limit, does not conform. Satisfying the document budget does not waive the limit on an individual element.
 
 ## What counts as professional experience?
 

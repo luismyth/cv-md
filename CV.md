@@ -1,12 +1,14 @@
 # [Full Name]
 
+> **Template.** This file is a starting structure, not a conforming CV.md document. Replace the placeholders, then set `budget` and `used` to non-negative integers. The declaration at the end shows the required pattern; its placeholders do not satisfy the specification.
+
 [Professional headline]
 
 **Location:** [City, Country]  
 **Last updated:** YYYY-MM-DD  
 **Website:** [URL]  
 **Contact:** [Professional contact details]  
-**Specification:** [CV.md v0.1.0](https://github.com/luismyth/cv-md/blob/v0.1.0/SPEC.md)
+**Specification:** [CV.md v0.1.1](https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md)
 
 ## Professional Summary
 
@@ -145,4 +147,4 @@
 - **[Reference name]:** [URL and brief explanation of relevance]
 - **[Reference name]:** [URL and brief explanation of relevance]
 
-<!-- cv-md: version=0.1.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.0/SPEC.md; start=YYYY-MM-DD; asof=YYYY-MM-DD; budget=TBD; used=TBD; unit=chars -->
+<!-- cv-md: version=0.1.1; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; start=YYYY-MM-DD; asof=YYYY-MM-DD; budget=TBD; used=TBD; unit=chars -->

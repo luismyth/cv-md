@@ -1,0 +1,15 @@
+name: Check CV.md documents
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run reference checker
+        run: |
+          python3 scripts/check_cvmd.py --self-test
+          python3 scripts/check_cvmd.py examples/early-career.md examples/experienced.md

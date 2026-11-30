@@ -49,13 +49,13 @@ The token budget scales with the author's professional experience, rounded up to
 
 **Token budget = min(20,000, 2,000 + (500 × years of professional experience))**
 
-| Years of experience | Maximum |
-|---:|---:|
-| 0 | 2,000 tokens |
-| 5 | 4,500 tokens |
-| 10 | 7,000 tokens |
-| 20 | 12,000 tokens |
-| 30 | 17,000 tokens |
+| Years of experience |       Maximum |
+| ------------------: | ------------: |
+|                   0 |  2,000 tokens |
+|                   5 |  4,500 tokens |
+|                  10 |  7,000 tokens |
+|                  20 | 12,000 tokens |
+|                  30 | 17,000 tokens |
 
 An absolute maximum of 20,000 tokens applies.
 
@@ -97,7 +97,6 @@ CV.md is a publishing convention for professional information.
 - [Template](CV.md) — the recommended document structure.
 - [Early-career example](examples/early-career.md).
 - [Experienced professional example](examples/experienced.md).
-- [Changelog](CHANGELOG.md).
 
 ## Privacy and integrity
 
@@ -109,12 +108,18 @@ CV.md is self-reported professional information, not a verified credential.
 
 ## Status
 
-**Version 0.0.1 — Initial proposal, November 2026.**
+CV.md is an initial proposal for an open publishing
+convention, open to feedback, contributions and adoption.
 
-CV.md is an idea for a convention, open to feedback, contributions and adoption.
+See the [specification](SPEC.md) and
+[release history](../../releases).
 
 ## License
 
-The CV.md specification, templates and repository documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+Copyright © 2026 Lúí Smyth.
+
+The CV.md specification, templates, examples and repository documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+See [LICENSE](LICENSE) for the full license text.
 
 Individual professional records created using the specification remain subject to their authors' own licensing choices.

@@ -20,6 +20,30 @@ CV.md provides a publishing convention for comprehensive professional context, d
 
 The two approaches are compatible rather than mutually exclusive.
 
+## How is this different from me.txt?
+
+[me.txt](https://dev.to/rollsmorr/introducing-metxt-2ed7) is a short Markdown file at the root of a personal website. It introduces a person to AI systems: what they are doing now, their skills, their links and how they prefer to be contacted.
+
+CV.md goes deeper on a narrower subject. It is a professional record with enough context, outcomes and evidence to assess someone against a particular opportunity.
+
+The two work well together. A me.txt file can introduce you and link to your CV.md.
+
+## How is this different from an MCP résumé server?
+
+An MCP résumé server, such as [the one described here](https://dev.to/leeson_wong_fa777ac94d188/from-pdf-to-mcp-let-ai-agents-query-your-resume-on-demand-530e), is a running service. Agents connect to it and call tools to search a résumé or evaluate fit. It can also restrict access, for example with invite codes, which a public file cannot.
+
+CV.md is a document. It needs no server software, works with any agent that can read text, and leaves the assessment to the reader rather than to a tool supplied by the candidate.
+
+The two are compatible: an MCP server could use a CV.md file as its source.
+
+## Why have frontmatter if CV.md is not a data schema?
+
+A few questions, such as location, work authorization and availability, are hard filters that agents need to answer before reading a whole record. The optional core metadata covers only those. Everything that needs judgement stays in Markdown.
+
+## How do agents find my CV.md?
+
+You can link to it from your homepage, list it in `/llms.txt` and reference it in schema.org markup. You can also opt in to an index. All of these are optional, and you can set `indexing: "direct-only"` to ask not to be indexed.
+
 ## Why not just share my LinkedIn profile?
 
 LinkedIn is a proprietary platform with its own constraints on structure, accessibility and presentation.
@@ -133,6 +157,8 @@ A publicly accessible GitHub file, GitHub Pages site or other hosting service is
 No. CV.md is deliberately decentralised.
 
 Individuals publish and maintain their own documents without needing to register with a central authority.
+
+Anyone may publish an opt-in index, which is simply a Markdown list of links. Indexes can link to each other, and none is authoritative.
 
 ## Can I use CV.md commercially?
 

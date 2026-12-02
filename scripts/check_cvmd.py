@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reference checker for CV.md character budgets.
+"""Reference checker for CV.md character budgets and core metadata.
 
 Usage:
   python3 scripts/check_cvmd.py --self-test
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -29,6 +30,8 @@ DECLARATION_RE = re.compile(
 H2_RE = re.compile(r"^## (?!#)(.+)$")
 H3_RE = re.compile(r"^### (?!#)")
 FIELD_RE = re.compile(r"^\*\*[^*]+:\*\*")
+
+SCHEMA_PATH = Path(__file__).resolve().parent.parent / "schema" / "core.schema.json"
 
 SECTION_SUMMARY = "Professional Summary"
 SECTION_EXPERIENCE = "Professional Experience"
@@ -148,6 +151,105 @@ def _parse_date(value: str, label: str) -> date:
         raise ValueError(f"{label} is not a real calendar date") from error
 
 
+def frontmatter_value(raw: str) -> object:
+    """Read a quoted or plain string, or a JSON-style inline list or map."""
+    if raw[:1] in ('"', "[", "{"):
+        return json.loads(raw)
+    if not raw or raw[0] in "'&*!|>%@`#" or " #" in raw or ": " in raw:
+        raise ValueError("unsupported YAML syntax")
+    return raw
+
+
+def parse_core(body: str) -> dict[str, object] | None:
+    """Parse core metadata, or return None when the document has none.
+
+    Reads the single-line form shown in section 5.1, not all of YAML. Values
+    it cannot read map to None. Fields outside the core are ignored.
+    """
+    lines = body.split("\n")
+    if lines[0] != "---" or "---" not in lines[1:]:
+        return None
+    core: dict[str, object] = {}
+    for line in lines[1 : lines.index("---", 1)]:
+        match = re.match(r"^([A-Za-z_][\w-]*):(?: +(.*?))? *$", line)
+        if match is None:
+            continue
+        try:
+            core[match.group(1)] = frontmatter_value(match.group(2) or "")
+        except ValueError:
+            core[match.group(1)] = None
+    return core if "cv_md" in core else None
+
+
+def matches(value: object, rule: dict) -> bool:
+    """Check a value against the small part of JSON Schema the core uses."""
+    if "enum" in rule:
+        return value in rule["enum"]
+    if rule["type"] == "array":
+        return (
+            isinstance(value, list)
+            and len(value) > 0
+            and all(matches(item, rule["items"]) for item in value)
+            and all(item not in value[:index] for index, item in enumerate(value))
+        )
+    if rule["type"] == "object":
+        return (
+            isinstance(value, dict)
+            and len(value) > 0
+            and all(re.fullmatch(rule["propertyNames"]["pattern"], key) for key in value)
+            and all(matches(item, rule["additionalProperties"]) for item in value.values())
+        )
+    if not isinstance(value, str) or not value:
+        return False
+    if "pattern" in rule and re.search(rule["pattern"], value) is None:
+        return False
+    if rule.get("format") == "date":
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            return False
+    return True
+
+
+def check_core(body: str, version: str, today: date) -> list[Problem]:
+    core = parse_core(body)
+    if core is None:
+        return []
+    problems: list[Problem] = []
+    valid: set[str] = set()
+    properties = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))["properties"]
+    for key, rule in properties.items():
+        if key not in core:
+            continue
+        if core[key] is None:
+            problems.append(
+                Problem("warning", f"core metadata {key} was not checked; use the single-line form in section 5.1")
+            )
+        elif matches(core[key], rule):
+            valid.add(key)
+        else:
+            problems.append(Problem("error", f"core metadata {key} is not valid: {core[key]!r}"))
+    if "cv_md" in valid and core["cv_md"] != version:
+        problems.append(
+            Problem("error", f"core metadata cv_md {core['cv_md']} does not match declared version {version}")
+        )
+    if core.get("status") in ("active", "open") and "expires" not in core:
+        problems.append(Problem("error", "core metadata status needs an expires date"))
+    if "expires" in valid:
+        expires = date.fromisoformat(str(core["expires"]))
+        if expires < today:
+            problems.append(Problem("warning", "core metadata has expired; status is unknown"))
+        if "updated" in valid:
+            updated = date.fromisoformat(str(core["updated"]))
+            month = updated.month + 6
+            year = updated.year + (month - 1) // 12
+            month = (month - 1) % 12 + 1
+            day = min(updated.day, calendar.monthrange(year, month)[1])
+            if expires > date(year, month, day):
+                problems.append(Problem("warning", "expires is more than six months after updated"))
+    return problems
+
+
 def check_document(text: str, today: date | None = None) -> tuple[list[Problem], dict[str, str]]:
     """Check one document. Returns problems and the parsed declaration fields."""
     problems: list[Problem] = []
@@ -232,6 +334,8 @@ def check_document(text: str, today: date | None = None) -> tuple[list[Problem],
                 )
             )
 
+    problems.extend(check_core(body, version, today))
+
     for title, section in section_bodies(body):
         if title == SECTION_SUMMARY:
             count = len(section)
@@ -290,8 +394,8 @@ def check_document(text: str, today: date | None = None) -> tuple[list[Problem],
 
 def _sample_document(used: int, **overrides: str) -> str:
     values = {
-        "version": "0.1.1",
-        "spec": "https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md",
+        "version": "0.2.0",
+        "spec": "https://raw.githubusercontent.com/luismyth/cv-md/v0.2.0/SPEC.md",
         "start": "2026-01-01",
         "asof": "2026-01-01",
         "budget": "8000",
@@ -378,8 +482,8 @@ def self_test() -> int:
     long_field = "**Scope:** " + ("x" * 800)
     document = "# A Person\n\n## Professional Experience\n\n### Role\n\n" + long_field
     declaration = (
-        "<!-- cv-md: version=0.1.1; "
-        "spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; "
+        "<!-- cv-md: version=0.2.0; "
+        "spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.2.0/SPEC.md; "
         "start=2026-01-01; asof=2026-01-01; budget=8000; used="
         + str(len(document))
         + "; unit=chars -->\n"
@@ -389,6 +493,33 @@ def self_test() -> int:
         any("experience field" in item.message for item in problems),
         f"over-long field not reported: {problems}",
     )
+
+    def core_problems(frontmatter: str) -> list[Problem]:
+        return check_core(f"---\n{frontmatter}\n---\n\n# A Person", "0.2.0", date(2026, 12, 2))
+
+    good = (
+        'cv_md: "0.2.0"\nstatus: "open"\nupdated: "2026-12-02"\nexpires: "2027-03-02"\n'
+        'location: "NO"\nwork_authorization: ["NO", "EU"]\nlanguages: {"no": "native"}\ncustom: [anything'
+    )
+    expect(core_problems(good) == [], f"valid core metadata: {core_problems(good)}")
+    expect(core_problems("title: other frontmatter") == [], "unrelated frontmatter should be ignored")
+    expect(check_core("# A Person", "0.2.0", date(2026, 12, 2)) == [], "core metadata is optional")
+    for bad, expected, severity in [
+        ('cv_md: "0.1.0"', "does not match", "error"),
+        ('cv_md: "0.2.0"\nstatus: "maybe"', "status is not valid", "error"),
+        ('cv_md: "0.2.0"\nstatus: "active"', "needs an expires", "error"),
+        ('cv_md: "0.2.0"\nupdated: "2026-02-30"', "updated is not valid", "error"),
+        ('cv_md: "0.2.0"\nlanguages: {"en": "great"}', "languages is not valid", "error"),
+        ('cv_md: "0.2.0"\ncontact: "javascript:x"', "contact is not valid", "error"),
+        ('cv_md: "0.2.0"\nseeking:\n  - employment', "not checked", "warning"),
+        ('cv_md: "0.2.0"\nexpires: "2026-01-01"', "expired", "warning"),
+        ('cv_md: "0.2.0"\nupdated: "2026-08-31"\nexpires: "2027-03-01"', "six months", "warning"),
+    ]:
+        found = core_problems(bad)
+        expect(
+            any(expected in item.message and item.severity == severity for item in found),
+            f"core metadata {bad!r} gave {found}",
+        )
 
     if failures:
         for message in failures:
@@ -419,7 +550,7 @@ def check_path(path: Path, today: date) -> int:
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Check CV.md character-budget conformance.")
+    parser = argparse.ArgumentParser(description="Check CV.md character budgets, content limits and core metadata.")
     parser.add_argument("paths", nargs="*", type=Path, help="CV.md files to check")
     parser.add_argument("--self-test", action="store_true", help="Run the built-in algorithm tests")
     args = parser.parse_args(argv)

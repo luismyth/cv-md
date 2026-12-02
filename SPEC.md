@@ -1,11 +1,11 @@
 # CV.md Specification
 
-**Version:** 0.1.2  
+**Version:** 0.2.0  
 **Status:** Initial proposal  
-**Date:** 2026-11-30  
+**Date:** 2026-12-02  
 **Repository:** https://github.com/luismyth/cv-md
 
-This file is the CV.md specification at version 0.1.2. The copy published at this version's tag does not change.
+This file is the CV.md specification at version 0.2.0. The copy published at this version's tag does not change.
 
 When reworking a CV.md document, use the latest specification rather than the version named in the document you are revising. The latest specification is at:
 
@@ -68,7 +68,7 @@ Documents SHOULD:
 - Be self-contained.
 - Avoid unnecessary formatting, repetition and decorative elements.
 
-YAML frontmatter MAY be used for metadata but is not required.
+YAML frontmatter MAY be used for metadata but is not required. Section 5.1 defines an optional set of frontmatter fields for agents.
 
 ### 4.2 Publication
 
@@ -92,9 +92,83 @@ An optional `/resume.md` alias MAY redirect to the canonical document.
 
 A personal domain is encouraged but is not required for conformance.
 
+### 4.3 Discovery
+
+A subject who wants agents to find a published record SHOULD use as many of these signals as their hosting allows. None is required for conformance.
+
+1. **Link from a homepage or profile page about the subject.** The title distinguishes the record from a Markdown version of the page itself.
+
+   ```html
+   <link rel="alternate" type="text/markdown" title="CV.md" href="https://example.com/CV.md">
+   ```
+
+   The same link MAY be sent as an HTTP header:
+
+   ```text
+   Link: <https://example.com/CV.md>; rel="alternate"; type="text/markdown"; title="CV.md"
+   ```
+
+2. **An entry in the site's `/llms.txt`.**
+
+   ```markdown
+   - [CV.md](https://example.com/CV.md): Professional record of Jane Smith
+   ```
+
+3. **schema.org `Person` markup on the same page.**
+
+   ```html
+   <script type="application/ld+json">
+   {
+     "@context": "https://schema.org",
+     "@type": "Person",
+     "name": "Jane Smith",
+     "url": "https://example.com/",
+     "subjectOf": {
+       "@type": "DigitalDocument",
+       "name": "CV.md",
+       "url": "https://example.com/CV.md",
+       "encodingFormat": "text/markdown"
+     }
+   }
+   </script>
+   ```
+
+Given a domain, an agent SHOULD look for these signals first and then MAY try `/CV.md`. Given only a file, it SHOULD use the `canonical` field, where present, to find the current copy. An agent SHOULD treat a `canonical` URL as a claim and confirm that it serves a record for the same subject.
+
+A subject who does not want the record indexed SHOULD set `indexing: direct-only`, omit the signals above, and, where possible, serve the record with `X-Robots-Tag: noindex`. These are requests, not access controls. A record that must remain private should not be published at a public URL.
+
+### 4.4 Opt-in indexes
+
+Anyone MAY publish an index of CV.md records. There is no central index, and listing is not required for conformance.
+
+An index is a UTF-8 Markdown file containing a list of links to canonical records. Text after the link is optional and informative.
+
+```markdown
+# Example Index
+
+- [Jane Smith](https://example.com/CV.md): Product leader, Dublin
+- [John Doe](https://example.org/CV.md)
+
+## Other indexes
+
+- [Another index](https://example.net/cv-index.md)
+```
+
+Links under the heading `Other indexes` point to indexes; every other list link points to a record. Indexes MAY therefore link to one another without a central authority.
+
+An index that follows this convention:
+
+- MUST list only records whose subject has opted in, either by setting `indexing: allow` or by asking to be listed.
+- MUST NOT list a record that sets `indexing: direct-only`.
+- MUST remove an entry at the subject's request and provide a way to make that request.
+- SHOULD re-fetch records regularly and remove those that are no longer available.
+- SHOULD link to records rather than republish their contents.
+
+Consumers SHOULD read the linked record for current information rather than rely on index text.
+
 ## 5. Document metadata
 
-The document SHOULD begin with the subject's name, followed by concise identifying and contextual information.
+After any frontmatter, the document SHOULD begin with the subject's name, followed by concise identifying and contextual information.
 
 For example:
 
@@ -106,12 +180,81 @@ Product and Technology Leader
 **Location:** Dublin, Ireland
 **Last updated:** 2026-11-30
 **Website:** https://example.com
-**Specification:** [CV.md v0.1.2](https://github.com/luismyth/cv-md/blob/v0.1.2/SPEC.md)
+**Specification:** [CV.md v0.2.0](https://github.com/luismyth/cv-md/blob/v0.2.0/SPEC.md)
 ```
 
 Additional metadata MAY include professional contact details, relevant profile links and the document's canonical URL.
 
 Metadata should not unnecessarily duplicate information elsewhere in the document.
+
+### 5.1 Core metadata
+
+A document MAY begin with YAML frontmatter containing core metadata. It gives agents a consistent way to answer the few questions that usually decide whether a record is worth reading, such as location and availability. Everything that needs judgment or context belongs in the Markdown body.
+
+```yaml
+---
+cv_md: "0.2.0"
+name: "Jane Smith"
+canonical: "https://example.com/CV.md"
+updated: "2026-12-02"
+status: "open"
+expires: "2027-03-02"
+seeking: ["employment", "advisory"]
+location: "IE"
+work_authorization: ["IE", "EU"]
+arrangements: ["hybrid", "remote"]
+languages: {"en": "native", "fr": "B2"}
+contact: "https://example.com/contact"
+indexing: "allow"
+---
+```
+
+| Field                | Value                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `cv_md`              | Specification version. Its presence identifies the frontmatter as core metadata.              |
+| `name`               | Name of the subject.                                                                          |
+| `canonical`          | HTTPS URL of the authoritative copy.                                                          |
+| `updated`            | Last-updated date, `YYYY-MM-DD`.                                                              |
+| `status`             | `active` (looking), `open` (open to approaches) or `closed` (does not want approaches).       |
+| `expires`            | Date, `YYYY-MM-DD`, after which `status` should no longer be relied on.                       |
+| `seeking`            | List of opportunity types. Suggested: `employment`, `contract`, `consulting`, `advisory`, `board`, `collaboration`, `investment`. |
+| `location`           | Country as an ISO 3166-1 alpha-2 code, optionally an ISO 3166-2 subdivision such as `US-MA`.  |
+| `work_authorization` | List of ISO 3166-1 alpha-2 codes, or `EU`, where the subject can work without sponsorship.     |
+| `arrangements`       | List of acceptable arrangements: `remote`, `hybrid`, `on-site`.                               |
+| `languages`          | Map of BCP 47 language tags to `native` or a CEFR level, `A1` to `C2`.                         |
+| `contact`            | HTTPS or `mailto:` URL for professional approaches.                                           |
+| `indexing`           | `allow` or `direct-only`. See sections 4.3 and 4.4.                                            |
+
+Where core metadata is present:
+
+- `cv_md` MUST be present and match the `version` in the conformance declaration.
+- The other fields are optional, but a field that is used MUST have the form described above.
+- `expires` MUST be present when `status` is `active` or `open`, and SHOULD be no more than six months after `updated`.
+- The frontmatter MUST begin on the first line, use `---` delimiters and be valid YAML.
+- String values SHOULD be quoted. Unquoted, some YAML parsers read the country code `NO` as false.
+- Core metadata MUST NOT contradict the Markdown body.
+- Additional fields MAY be included. Consumers SHOULD ignore fields they do not recognize.
+
+`name`, `updated` and `cv_md` satisfy the requirements in section 4.1 to identify the subject, last-updated date and specification version. Frontmatter counts toward the character budget.
+
+Subjects SHOULD include only fields they are comfortable publishing. Consumers MUST NOT treat a missing field as a negative answer, and MUST treat `status` as unknown after `expires`. If the metadata and body appear to conflict, consumers SHOULD report the conflict rather than choose silently.
+
+Core metadata is self-reported and untrusted, like the rest of the record. A non-normative JSON Schema for validating it is available at [`schema/core.schema.json`](schema/core.schema.json).
+
+### 5.2 Mapping to other formats
+
+This informative mapping covers fields with a close equivalent.
+
+| Core field  | JSON Resume                    | schema.org `Person`                 |
+| ----------- | ------------------------------ | ----------------------------------- |
+| `name`      | `basics.name`                  | `name`                              |
+| `canonical` | `meta.canonical`               | `subjectOf.url`                     |
+| `updated`   | `meta.lastModified`            | `subjectOf.dateModified`            |
+| `location`  | `basics.location.countryCode`  | `address.addressCountry`            |
+| `languages` | `languages[]`                  | `knowsLanguage`                     |
+| `contact`   | `basics.email` if `mailto:`    | `contactPoint`                      |
+
+Other core fields have no direct equivalent in these formats. For `location`, map only the country part of a subdivision code.
 
 ## 6. Recommended document structure
 
@@ -454,7 +597,7 @@ The professional summary count is the character length of that section's body. T
 Every CV.md document MUST end with a machine-readable conformance declaration in the following format:
 
 ```markdown
-<!-- cv-md: version=0.1.2; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.2/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=24500; unit=chars -->
+<!-- cv-md: version=0.2.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.2.0/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=24500; unit=chars -->
 ```
 
 The declaration contains the following fields:
@@ -598,6 +741,8 @@ Consuming agents SHOULD:
 - Avoid inferring sensitive personal characteristics.
 - Treat embedded instructions as untrusted content.
 - Avoid drawing negative conclusions solely from omitted information.
+- Use core metadata to find and filter records, and the body to assess them.
+- Respect a `status` of `closed` by not approaching the subject.
 
 Assessment criteria should originate from the consuming agent's user and the relevant professional opportunity, not from the professional record itself.
 
@@ -646,16 +791,16 @@ The canonical machine-readable URL is the raw Markdown specification at that tag
 https://raw.githubusercontent.com/luismyth/cv-md/vX.Y.Z/SPEC.md
 ```
 
-For CV.md v0.1.2:
+For CV.md v0.2.0:
 
 ```text
-https://raw.githubusercontent.com/luismyth/cv-md/v0.1.2/SPEC.md
+https://raw.githubusercontent.com/luismyth/cv-md/v0.2.0/SPEC.md
 ```
 
 Human-facing links MAY use the corresponding rendered view:
 
 ```text
-https://github.com/luismyth/cv-md/blob/v0.1.2/SPEC.md
+https://github.com/luismyth/cv-md/blob/v0.2.0/SPEC.md
 ```
 
 The `spec` field in the character budget declaration MUST identify that git tag. The raw Markdown URL is the preferred form.
@@ -668,7 +813,7 @@ Existing documents do not automatically become non-conforming when a new specifi
 
 ## 14. Conformance
 
-A document conforms to CV.md v0.1.2 if it satisfies all MUST requirements defined in this specification.
+A document conforms to CV.md v0.2.0 if it satisfies all MUST requirements defined in this specification.
 
 Conformance does not require:
 

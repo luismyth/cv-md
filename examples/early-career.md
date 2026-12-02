@@ -1,3 +1,19 @@
+---
+cv_md: "0.2.0"
+name: "John Doe"
+canonical: "https://john.example.com/CV.md"
+updated: "2026-12-02"
+status: "open"
+expires: "2027-03-02"
+seeking: ["employment", "collaboration"]
+location: "US-MA"
+work_authorization: ["US"]
+arrangements: ["remote", "hybrid"]
+languages: {"en": "native", "es": "B1"}
+contact: "https://john.example.com/contact"
+indexing: "allow"
+---
+
 # John Doe
 
 > **Illustration.** This is a fictional example created to show the CV.md specification. It does not describe a real person.
@@ -5,8 +21,9 @@
 Software Engineer | Backend Development & Applied AI
 
 **Location:** Boston, Massachusetts, United States  
-**Last updated:** 2026-11-30  
-**Specification:** [CV.md v0.1.1](https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md)
+**Last updated:** 2026-12-02  
+**Contact:** https://john.example.com/contact  
+**Specification:** [CV.md v0.2.0](https://github.com/luismyth/cv-md/blob/v0.2.0/SPEC.md)
 
 ## Professional Summary
 
@@ -216,4 +233,4 @@ Independent projects are used primarily as a means of learning unfamiliar techno
 
 This is a fictional example created to illustrate the CV.md specification. Names, organizations, projects, professional experiences and outcomes are illustrative and do not represent verified claims about a real person.
 
-<!-- cv-md: version=0.1.1; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; start=2024-09-01; asof=2026-11-30; budget=14000; used=12064; unit=chars -->
+<!-- cv-md: version=0.2.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.2.0/SPEC.md; start=2024-09-01; asof=2026-12-02; budget=14000; used=12479; unit=chars -->

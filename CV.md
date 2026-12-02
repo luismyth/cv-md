@@ -1,6 +1,22 @@
+---
+cv_md: "0.2.0"
+name: "[Full Name]"
+canonical: "[https://yourdomain.com/CV.md]"
+updated: "YYYY-MM-DD"
+status: "[active, open or closed]"
+expires: "YYYY-MM-DD"
+seeking: ["[employment, contract, consulting, advisory, board, collaboration, investment]"]
+location: "[ISO country code]"
+work_authorization: ["[ISO country code]"]
+arrangements: ["[remote, hybrid, on-site]"]
+languages: {"[language code]": "[native or A1-C2]"}
+contact: "[https:// or mailto: URL]"
+indexing: "[allow or direct-only]"
+---
+
 # [Full Name]
 
-> **Template.** This file is a starting structure, not a conforming CV.md document. Replace the placeholders, then set `budget` and `used` to non-negative integers. The declaration at the end shows the required pattern; its placeholders do not satisfy the specification.
+> **Template.** This file is a starting structure, not a conforming CV.md document. Replace the placeholders, delete any optional frontmatter fields you do not want to publish, then set `budget` and `used` to non-negative integers. The declaration at the end shows the required pattern; its placeholders do not satisfy the specification.
 
 [Professional headline]
 
@@ -8,7 +24,7 @@
 **Last updated:** YYYY-MM-DD  
 **Website:** [URL]  
 **Contact:** [Professional contact details]  
-**Specification:** [CV.md v0.1.1](https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md)
+**Specification:** [CV.md v0.2.0](https://github.com/luismyth/cv-md/blob/v0.2.0/SPEC.md)
 
 ## Professional Summary
 
@@ -147,4 +163,4 @@
 - **[Reference name]:** [URL and brief explanation of relevance]
 - **[Reference name]:** [URL and brief explanation of relevance]
 
-<!-- cv-md: version=0.1.1; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; start=YYYY-MM-DD; asof=YYYY-MM-DD; budget=TBD; used=TBD; unit=chars -->
+<!-- cv-md: version=0.2.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.2.0/SPEC.md; start=YYYY-MM-DD; asof=YYYY-MM-DD; budget=TBD; used=TBD; unit=chars -->

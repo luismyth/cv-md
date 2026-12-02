@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CV.md core metadata",
+  "description": "Non-normative schema for CV.md frontmatter. See SPEC.md section 5.1.",
+  "type": "object",
+  "required": [
+    "cv_md"
+  ],
+  "properties": {
+    "cv_md": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical": {
+      "type": "string",
+      "pattern": "^https://\\S+$"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "open",
+        "closed"
+      ]
+    },
+    "expires": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "seeking": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "location": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+    },
+    "work_authorization": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "arrangements": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "remote",
+          "hybrid",
+          "on-site"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "languages": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+      },
+      "additionalProperties": {
+        "enum": [
+          "native",
+          "A1",
+          "A2",
+          "B1",
+          "B2",
+          "C1",
+          "C2"
+        ]
+      }
+    },
+    "contact": {
+      "type": "string",
+      "pattern": "^(https://|mailto:)\\S+$"
+    },
+    "indexing": {
+      "enum": [
+        "allow",
+        "direct-only"
+      ]
+    }
+  },
+  "if": {
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "enum": [
+          "active",
+          "open"
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "expires"
+    ]
+  },
+  "additionalProperties": true
+}

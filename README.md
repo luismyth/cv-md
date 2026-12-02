@@ -29,6 +29,21 @@ Instead of repeatedly producing tailored CVs for different opportunities, indivi
 
 > Using the latest specification at https://raw.githubusercontent.com/luismyth/cv-md/main/SPEC.md and the professional materials I have provided, generate my CV.md. Declare the version tag that specification identifies. Ask me follow-up questions where additional information would materially improve an assessment of my professional suitability. Stay within the character budget and the other limits defined by that specification. Do not invent information.
 
+## Helping agents find you
+
+Publishing is optional, and so is being found. If you want to be found:
+
+1. Add [core metadata](SPEC.md#51-core-metadata) to the top of your CV.md: a short frontmatter block covering location, availability and other hard filters. The rest stays in Markdown prose.
+2. Link to it from your homepage:
+
+   ```html
+   <link rel="alternate" type="text/markdown" title="CV.md" href="https://yourdomain.com/CV.md">
+   ```
+
+3. Add it to your `/llms.txt` and schema.org `Person` markup, as described in [Discovery](SPEC.md#43-discovery).
+
+Set `indexing: "direct-only"` if you only want to share the link yourself. This is a request, not access control.
+
 ## Using CV.md
 
 When approaching prospective employers or collaborators, share your CV.md alongside or instead of your conventional CV.
@@ -97,8 +112,9 @@ CV.md is a publishing convention for professional information.
 
 - [Specification](SPEC.md) — recommended structure, content limits and implementation guidance.
 - [FAQ](FAQ.md).
+- [Core metadata schema](schema/core.schema.json) — optional, non-normative JSON Schema for the frontmatter.
 - [Template](CV.md) — the recommended document structure. The template is not itself a conforming record.
-- [Reference checker](scripts/check_cvmd.py) — checks the character budget and the experience limits.
+- [Reference checker](scripts/check_cvmd.py) — checks the character budget, the experience limits and any core metadata.
 - [Early-career example](examples/early-career.md).
 - [Experienced professional example](examples/experienced.md).
 
@@ -112,7 +128,7 @@ CV.md is self-reported professional information, not a verified credential.
 
 ## Status
 
-CV.md 0.1.2 is an initial proposal for an open publishing convention, open to feedback, contributions and adoption.
+CV.md 0.2.0 is an initial proposal for an open publishing convention, open to feedback, contributions and adoption.
 
 See the [specification](SPEC.md), the [FAQ](FAQ.md), and the [release history](https://github.com/luismyth/cv-md/releases).
 

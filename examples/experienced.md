@@ -1,3 +1,19 @@
+---
+cv_md: "0.2.0"
+name: "Jane Doe"
+canonical: "https://jane.example.com/CV.md"
+updated: "2026-12-02"
+status: "open"
+expires: "2027-03-02"
+seeking: ["employment", "consulting", "advisory", "board"]
+location: "GB"
+work_authorization: ["GB"]
+arrangements: ["on-site", "hybrid", "remote"]
+languages: {"en": "native", "fr": "B1"}
+contact: "https://jane.example.com/contact"
+indexing: "direct-only"
+---
+
 # Jane Doe
 
 > **Illustration.** This is a fictional example created to show the CV.md specification. It does not describe a real person.
@@ -5,8 +21,9 @@
 General Dental Practitioner | Practice Owner | Clinical Educator
 
 **Location:** Bristol, United Kingdom  
-**Last updated:** 2026-11-30  
-**Specification:** [CV.md v0.1.1](https://github.com/luismyth/cv-md/blob/v0.1.1/SPEC.md)
+**Last updated:** 2026-12-02  
+**Contact:** https://jane.example.com/contact  
+**Specification:** [CV.md v0.2.0](https://github.com/luismyth/cv-md/blob/v0.2.0/SPEC.md)
 
 ## Professional Summary
 
@@ -544,4 +561,4 @@ Patient records and other confidential clinical information would not be appropr
 
 This is a fictional example created to illustrate the CV.md specification. Names, organizations, qualifications, professional experiences, financial figures and clinical outcomes are illustrative and do not represent verified claims about a real person.
 
-<!-- cv-md: version=0.1.1; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.1.1/SPEC.md; start=2003-09-01; asof=2026-11-30; budget=56000; used=31129; unit=chars -->
+<!-- cv-md: version=0.2.0; spec=https://raw.githubusercontent.com/luismyth/cv-md/v0.2.0/SPEC.md; start=2003-09-01; asof=2026-12-02; budget=56000; used=31576; unit=chars -->
